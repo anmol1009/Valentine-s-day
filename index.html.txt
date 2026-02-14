@@ -1,0 +1,257 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>My Valentine 💕</title>
+
+
+<style>
+
+
+body{
+margin:0;
+font-family:'Comic Sans MS', cursive;
+background:#ffe6f0;
+overflow:hidden;
+text-align:center;
+}
+
+
+/* screens */
+
+
+.screen{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:20px;
+}
+
+
+.active{
+display:flex;
+}
+
+
+h1{
+font-size:48px;
+color:#ff4f8b;
+}
+
+
+/* buttons */
+
+
+button{
+padding:15px 30px;
+font-size:24px;
+border:none;
+border-radius:50px;
+background:#ff9bb3;
+color:white;
+margin:10px;
+cursor:pointer;
+transition:0.3s;
+}
+
+
+button:hover{
+transform:scale(1.1);
+background:#ff6f9f;
+}
+
+
+/* floating hearts */
+
+
+.heart{
+position:absolute;
+font-size:25px;
+animation:float linear infinite;
+}
+
+
+@keyframes float{
+from{transform:translateY(110vh);}
+to{transform:translateY(-10vh);}
+}
+
+
+/* planes */
+
+
+.plane{
+position:absolute;
+font-size:40px;
+animation:fly linear infinite;
+}
+
+
+@keyframes fly{
+from{transform:translateX(-10vw);}
+to{transform:translateX(110vw);}
+}
+
+
+.message{
+font-size:32px;
+color:#ff2f7f;
+max-width:90%;
+white-space:pre-line;
+}
+
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- Screen 1 -->
+<div id="s1" class="screen active">
+<h1>💖 Will you be my Valentine? 💖</h1>
+
+
+<button onclick="next('s2')">YES 💕</button>
+<button id="noBtn">NO 😈</button>
+</div>
+
+
+<!-- Screen 2 -->
+<div id="s2" class="screen">
+<h1>😌 Pakka?</h1>
+<button onclick="next('s3')">YES YES 😌💕</button>
+</div>
+
+
+<!-- Screen 3 -->
+<div id="s3" class="screen">
+<h1>💕 i love you kitna Sara? 💕</h1>
+
+
+<button onclick="wrong()">bht saraaaa</button>
+<button onclick="wrong()">bhhhhhhhhhhhttttt saraaaaaaa</button>
+<button onclick="correct()">bhuttt bhutttt sarraaaaaa betuuuu</button>
+
+
+</div>
+
+
+<!-- Final Screen -->
+<div id="s4" class="screen">
+<h1>🎉 YAYYYYY 🎉</h1>
+<p class="message" id="finalText"></p>
+</div>
+
+
+
+
+<script>
+
+
+/* screen change */
+
+
+function next(id){
+document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+
+function wrong(){
+alert("Wrong answer 😏 Try again betuuuu");
+}
+
+
+/* correct answer celebration */
+
+
+function correct(){
+next('s4');
+celebration();
+typeMessage();
+}
+
+
+/* romantic typing effect */
+
+
+function typeMessage(){
+
+
+const text=`you are the best thing that happened to me in my life 💕
+
+
+so be my valentine till our teeths fall off...
+
+
+love you so so much betuuuuu 💖`;
+
+
+let i=0;
+let speed=50;
+let target=document.getElementById("finalText");
+
+
+function typing(){
+if(i<text.length){
+target.innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,speed);
+}
+}
+
+
+typing();
+}
+
+
+/* floating hearts background */
+
+
+for(let i=0;i<30;i++){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💗";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(4+Math.random()*6)+"s";
+document.body.appendChild(heart);
+}
+
+
+/* flying planes celebration */
+
+
+function celebration(){
+for(let i=0;i<12;i++){
+let plane=document.createElement("div");
+plane.className="plane";
+plane.innerHTML="✈️";
+plane.style.top=Math.random()*80+"vh";
+plane.style.animationDuration=(3+Math.random()*3)+"s";
+document.body.appendChild(plane);
+}
+}
+
+
+/* NO button runs away 😈 */
+
+
+const noBtn=document.getElementById("noBtn");
+
+
+noBtn.addEventListener("mouseover",()=>{
+noBtn.style.position="absolute";
+noBtn.style.top=Math.random()*80+"vh";
+noBtn.style.left=Math.random()*80+"vw";
+});
+
+
+</script>
+
+
+</body>
+</html>
